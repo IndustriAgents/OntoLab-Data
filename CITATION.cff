@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+type: dataset
+title: OntoLab-Data
+message: "If you use OntoLab-Data in your work, please cite it and identify the release or commit you used."
+authors:
+  - name: IndustriAgents
+    website: https://github.com/IndustriAgents
+url: https://github.com/IndustriAgents/OntoLab-Data
+license: CC-BY-4.0
