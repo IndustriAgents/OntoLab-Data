@@ -21,6 +21,11 @@ Run `python3 scripts/check.py` with Python 3.10+ to verify fixture integrity.
 
 The routing demo uses a bundled copy of the cases with simulated scores. It does not generate the example answer or write facts into OntoLab.
 
+## Optional companion checks
+
+- With OntoLab, run `npm run --silent companion -- data ../OntoLab-Data` from the application checkout to validate the motor example and preview its candidate graph without AI.
+- With OntoLab-AI, run `python3 scripts/workspace.py demo question-bank --public-data ../OntoLab-Data` from the configured AI checkout to check fixture parity and replay decisions. From this checkout run `python3 scripts/check.py --routes PATH_TO_RESULTS_JSONL` with the printed result path. The check compares names, actions and order for all twelve cases. Only pass an explicit replay file you intend to read.
+
 ## Local storage
 
 When the two repositories are siblings, OntoLab-AI defaults to `OntoLab-Data/local/` for working files. Its public examples remain separate from generated outputs. Set `ONTOLAB_DATA_DIR` to choose another working directory. This path is excluded from Git. Keep raw sources, personal information, model weights, training runs, logs, credentials and sealed evaluations out of public commits. Git ignore rules are not access controls. Use protected storage for sensitive material.
