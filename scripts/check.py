@@ -8,8 +8,12 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--routes", type=Path, help="Check an AI question-bank results.jsonl")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
-for entry in (root / "metadata/SHA256SUMS").read_text().splitlines():
-    expected, name = entry.split(maxsplit=1)
+manifest = [entry.split(maxsplit=1) for entry in (root / "metadata/SHA256SUMS").read_text().splitlines()]
+published = [path.relative_to(root).as_posix() for folder in ("benchmarks", "datasets", "ontologies", "schemas")
+             for path in (root / folder).rglob("*") if path.is_file()]
+if not manifest or sorted(name for _, name in manifest) != sorted(published):
+    raise ValueError("The manifest must list every fixture exactly once")
+for expected, name in manifest:
     path = (root / name).resolve()
     if not path.is_relative_to(root) or path.is_relative_to(root / "local"):
         raise ValueError("Invalid fixture path")
