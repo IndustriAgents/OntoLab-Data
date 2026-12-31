@@ -16,4 +16,4 @@ Use [CITATION.cff](CITATION.cff) for academic citation and record the commit or 
 
 Original software, including scripts under `scripts/`, is covered by the [MIT License](LICENSE-CODE). Retain the copyright and permission notice in copies or substantial portions.
 
-Third-party materials remain subject to their own terms. See [additional notices](licenses/README.md). These licenses do not cover unpublished files in local working storage or grant permissions for external sources merely referenced here.
+Third-party materials remain subject to their own terms. This release contains no third-party corpus or trained weights. These licenses do not cover unpublished files in local working storage or grant permissions for external sources merely referenced here.
